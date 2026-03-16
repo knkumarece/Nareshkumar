@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TN POLICE E-SERVICE</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        #qrCode {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<form>
+    <p>
+        <label for="b">Application number:</label>
+        <input type="text" id="b" value="">
+    </p>
+
+    <p>
+        <label for="Banks">Application type:</label>
+        <select name="Banks" id="Banks">
+            <option value="PVR">PVR</option>
+            <option value="LDR">LDR</option>
+            
+        </select>
+    </p>
+    <input type="button" value="Get Document" onclick="performAction()" />
+</form>
+
+<div id="qrCode">
+    <canvas id="qrCanvas"></canvas>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+<script>
+function performAction() {
+    var vehicleNumber = document.getElementById("b").value;
+    var bank = document.getElementById("Banks").value;
+
+    if (!vehicleNumber || !bank) {
+        alert('Please enter vehicle number and select a bank.');
+        return;
+    }
+
+    var url = "https://www.police.tn.gov.in/citizenportal/qr-report?refNo=" + vehicleNumber + "&appType=" +bank +""; 
+	window.location.href = url;
+    alert(url);
+
+    // Generate QR code
+    var qr = new QRious({
+        element: document.getElementById('qrCanvas'),
+        value: url,
+        size: 200
+    });
+}
+</script>
+
+</body>
+</html>

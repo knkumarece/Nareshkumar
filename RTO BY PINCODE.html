@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pincode to RTO Office</title>
+</head>
+
+<body>
+
+<h2>Enter Tamilnadu PIN Code</h2>
+
+<input type="number" id="pin" placeholder="Enter PIN code">
+<button onclick="findRTO()">Get RTO Office</button>
+
+<h3 id="result"></h3>
+
+<script>
+function findRTO() {
+
+let pin = document.getElementById("pin").value;
+let result = "";
+
+if(pin == "600001" || pin == "600006" || pin =="600007" || pin == "600008" || pin =="600010"|| pin =="600023"||pin == "600031" ||pin =="600034"|| pin =="600084")
+{
+result = "TN-01(Central) <p>TEST  : 93xxxxxxxxx<p>";
+
+}
+
+else if(pin >= 638501 && pin <= 638812)
+{
+result = "Unit Office Avinashi";
+}
+
+else if(pin >= 641001 && pin <= 641050)
+{
+result = "RTO Coimbatore South";
+}
+
+else if(pin >= 641051 && pin <= 641671)
+{
+result = "RTO Coimbatore North / Avinashi";
+}
+
+else if(pin >= 620001 && pin <= 621216)
+{
+result = "RTO Trichy";
+}
+
+else if(pin >= 600001 && pin <= 600118)
+{
+result = "RTO Chennai";
+}
+
+else if(pin >= 636001 && pin <= 636810)
+{
+result = "RTO Salem";
+}
+
+else
+{
+result = "RTO Not Found";
+}
+
+document.getElementById("result").innerHTML = result;
+
+}
+</script>
+
+</body>
+</html>

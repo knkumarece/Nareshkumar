@@ -1,0 +1,106 @@
+<html>
+    <head>
+        <style>
+            #customers {
+  font-family: "Trebuchet MS", Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+#customers td, #customers th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+#customers tr:nth-child(even){background-color: #f2f2f2;}
+
+#customers tr:hover {background-color: #ddd;}
+
+#customers th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #4CAF50;
+  color: white;
+}
+        </style>
+    </head>
+    <script>
+        function calculate()
+        {
+            var sn= document.getElementById("sn").value;
+            if(sn==0)
+                return;
+            var en= document.getElementById("en").value;
+            var cn= document.getElementById("cn").value;
+            var tn= document.getElementById("tn").value;
+            var data="<table id=\"customers\"><tr><th>Result</th></tr>";
+            for(var i=sn; i<=en; i++)
+            {
+               var cn_v = 0;
+               if(cn !=0 && tn !=0)
+               {
+                   if(contain(i,cn) && total_value(i,tn))
+                        data += "<tr><td>"+i+"</td></tr>";
+               }else if(cn !=0 && contain(i,cn))
+               {
+                data += "<tr><td>"+i+"</td></tr>";
+               }else if(tn!=0 && total_value(i,tn))
+               {
+                data += "<tr><td>"+i+"</td></tr>";
+               }
+            }
+            data += "</table>";
+            document.getElementById("result").innerHTML = data;
+        }
+        function contain(a,cn)
+        {
+            var temp = a;
+            var i = 0;
+            var l;
+            var last;
+            var history = new Array(4); 
+            while(temp>0)
+            {
+                if(cn == (temp%10))
+                {
+                    return true;
+                }
+                last = temp%10;
+                temp /= 10;
+            }
+            return false;
+        }
+        function total_value(a,tn)
+        {
+            var temp = a;
+            var temp2 = a;
+            while(temp2>9)
+            {
+                temp = temp2;
+                temp2 = 0;
+                while(temp>0)
+                {
+                    temp2+=temp%10;
+                    temp = Math.floor(temp/10);
+                }
+            }
+            if(tn == temp2)
+                return true;
+            return false;
+        }
+    </script>
+    <body>
+    <div>
+        <h3>Lucky Number</h3>
+        <table>
+            <tr><td>Starting number</td><td><input type="number" id="sn" maxlength="4" min="1"></td></tr>
+            <tr><td>Ending number</td><td><input type="number" id="en" maxlength="4" min="1"></td></tr>
+            <tr><td>Number Contains</td><td><input type="number" id="cn" maxlength="4" min="1" value=0></td></tr>
+            <tr><td>Total Number</td><td><input type="number" id="tn" maxlength="1" min="1" value="0"></td></tr>
+            <tr><td colspan="2"><input type="button" onclick="calculate()" value="Submit"></td></tr>
+        </table>
+        <div id="result" style="width: 200px;height: 500px;overflow: scroll;"></div>
+    </div>
+</body>
+</html>

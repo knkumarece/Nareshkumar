@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Vehicle Numerology</title>
+</head>
+
+<body>
+
+<h2>Vehicle Numerology Calculator</h2>
+
+Enter Vehicle Number:
+<input type="text" id="vehicle">
+<button onclick="calc()">Get Additional Number</button>
+
+<h3 id="result"></h3>
+
+<script>
+
+function getValue(ch)
+{
+    ch = ch.toUpperCase();
+
+    if("AIJQY".includes(ch)) return 1;
+    if("BKR".includes(ch)) return 2;
+    if("CGLS".includes(ch)) return 3;
+    if("DMT".includes(ch)) return 4;
+    if("EHNX".includes(ch)) return 5;
+    if("UVW".includes(ch)) return 6;
+   if("1".includes(ch)) return 1;
+if("2".includes(ch)) return 2;
+if("3".includes(ch)) return 3;
+if("4".includes(ch)) return 4;
+if("5".includes(ch)) return 5;
+if("6".includes(ch)) return 6;
+if("7".includes(ch)) return 7;
+if("8".includes(ch)) return 8;
+if("9".includes(ch)) return 9;
+if("0".includes(ch)) return 0;
+
+    return 0;
+}
+
+function calc()
+{
+    let v = document.getElementById("vehicle").value;
+    let sum = 0;
+
+    for(let i=0;i<v.length;i++)
+    {
+        sum += getValue(v[i]);
+    }
+
+    document.getElementById("result").innerHTML =
+        "Additional Number = " + sum;
+}
+
+</script>
+
+</body>
+</html>
